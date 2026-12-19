@@ -1,0 +1,857 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Alexander Ezekiel (@EzekielListings) — CoinGecko and CoinMarketCap listing support, exchange listing support and outreach, and Telegram & Discord community moderation for token projects." />
+<link rel="icon" href="data:," />
+<title>Ezekiel Listings — Coin &amp; Token Listing Support | Alexander Ezekiel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f2f5f1;
+    --bg-2:#e7ede6;
+    --surface:#ffffff;
+    --surface-2:#eef3ec;
+    --ink:#0b1712;
+    --ink-2:#3d4f45;
+    --ink-3:#68796e;
+    --line:#d3ddd2;
+    --line-strong:#0b1712;
+    --accent:#087a52;
+    --accent-bright:#0ea371;
+    --accent-ink:#ffffff;
+    --amber:#b97e06;
+    --amber-bg:#fdf3d7;
+    --panel:#0b1f16;
+    --panel-2:#10291d;
+    --panel-ink:#e9f6ee;
+    --panel-dim:#9db8a8;
+    --panel-line:#244434;
+    --shadow:0 24px 50px -24px rgba(11,40,26,.35);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#060f0b;
+      --bg-2:#0a1710;
+      --surface:#0d1c14;
+      --surface-2:#11241a;
+      --ink:#ecf6ef;
+      --ink-2:#b9cdbf;
+      --ink-3:#87a191;
+      --line:#1e3528;
+      --line-strong:#ecf6ef;
+      --accent:#2bd99a;
+      --accent-bright:#2bd99a;
+      --accent-ink:#04120b;
+      --amber:#f2c14e;
+      --amber-bg:#2a2110;
+      --panel:#0d2117;
+      --panel-2:#122b1e;
+      --panel-ink:#e9f6ee;
+      --panel-dim:#9db8a8;
+      --panel-line:#27503a;
+      --shadow:0 24px 50px -24px rgba(0,0,0,.7);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none !important;transition:none !important}
+  }
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:17px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  a{color:inherit}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+
+  /* ---------- nav ---------- */
+  header.nav{
+    position:sticky;top:0;z-index:50;
+    background:color-mix(in srgb,var(--bg) 88%,transparent);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-in{display:flex;align-items:center;gap:18px;min-height:64px}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:900;letter-spacing:.02em;font-size:1.02rem;line-height:1.1}
+  .brand-mark{
+    width:38px;height:38px;flex:0 0 38px;border-radius:11px;
+    background:var(--panel);color:#2bd99a;
+    display:grid;place-items:center;
+    font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:1.05rem;
+    border:1px solid var(--panel-line);
+  }
+  .brand small{display:block;font-weight:600;font-size:.72rem;color:var(--ink-3);letter-spacing:.08em;text-transform:uppercase}
+  .nav-links{margin-left:auto;display:flex;align-items:center;gap:4px}
+  .nav-links a{
+    text-decoration:none;font-weight:600;font-size:.95rem;color:var(--ink-2);
+    padding:10px 13px;border-radius:10px;min-height:40px;display:inline-flex;align-items:center;
+  }
+  .nav-links a:hover{color:var(--ink);background:var(--surface-2)}
+  .nav-links a.btn-primary{color:var(--accent-ink)}
+  .nav-links a.btn-primary:hover{color:var(--accent-ink);background:var(--accent-bright)}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    min-height:48px;padding:12px 22px;border-radius:13px;
+    font-family:inherit;font-weight:800;font-size:1rem;text-decoration:none;
+    border:1.5px solid transparent;cursor:pointer;
+    transition:transform .15s ease,background .15s ease,border-color .15s ease;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--accent);color:var(--accent-ink)}
+  .btn-primary:hover{background:var(--accent-bright)}
+  .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line-strong)}
+  .btn-ghost:hover{background:var(--surface-2)}
+  .btn-nav{min-height:42px;padding:9px 18px;font-size:.95rem;margin-left:8px}
+  .btn svg{width:19px;height:19px;flex:0 0 19px}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    background:
+      linear-gradient(var(--line) 1px,transparent 1px),
+      linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:56px 56px;
+    background-position:center top;
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(180deg,transparent 55%,var(--bg) 98%);
+  }
+  .hero-in{
+    position:relative;z-index:1;
+    display:grid;grid-template-columns:1.08fr .92fr;gap:52px;align-items:center;
+    padding-top:74px;padding-bottom:64px;
+  }
+  .handle-chip{
+    display:inline-flex;align-items:center;gap:9px;
+    font-family:"IBM Plex Mono",monospace;font-size:.85rem;font-weight:600;
+    background:var(--surface);border:1px solid var(--line);
+    padding:8px 14px;border-radius:999px;color:var(--ink-2);
+  }
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--accent-bright);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent-bright) 22%,transparent)}
+  h1{
+    margin:22px 0 0;
+    font-size:clamp(2.55rem,6.2vw,4.35rem);
+    line-height:1.02;font-weight:900;letter-spacing:-.025em;
+  }
+  h1 .hl{color:var(--accent);white-space:nowrap}
+  .lede{margin:22px 0 0;font-size:1.16rem;color:var(--ink-2);max-width:34em}
+  .lede strong{color:var(--ink)}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .hero-note{margin:16px 0 0;font-size:.92rem;color:var(--ink-3)}
+  .hero-note a{font-weight:700;color:var(--ink-2);padding:6px 2px}
+
+  /* readiness board */
+  .board{
+    background:var(--panel);color:var(--panel-ink);
+    border:1px solid var(--panel-line);border-radius:22px;
+    box-shadow:var(--shadow);overflow:hidden;
+  }
+  .board-head{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:16px 20px;border-bottom:1px solid var(--panel-line);
+    font-family:"IBM Plex Mono",monospace;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--panel-dim);
+  }
+  .board-head .live{color:#2bd99a;display:inline-flex;align-items:center;gap:7px}
+  .board-rows{list-style:none;margin:0;padding:8px 20px 4px}
+  .board-rows li{
+    display:flex;align-items:center;gap:14px;
+    padding:15px 0;border-bottom:1px dashed var(--panel-line);
+  }
+  .board-rows li:last-child{border-bottom:0}
+  .b-icon{
+    width:42px;height:42px;flex:0 0 42px;border-radius:12px;
+    background:var(--panel-2);border:1px solid var(--panel-line);
+    display:grid;place-items:center;color:#2bd99a;
+  }
+  .b-icon svg{width:21px;height:21px}
+  .b-main{flex:1;min-width:0}
+  .b-main b{display:block;font-size:1.02rem;line-height:1.25}
+  .b-main span{font-size:.88rem;color:var(--panel-dim)}
+  .chip{
+    font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:600;letter-spacing:.06em;
+    padding:5px 10px;border-radius:999px;white-space:nowrap;
+    color:#2bd99a;border:1px solid #1f5c40;background:rgba(43,217,154,.09);
+  }
+  .chip.amber{color:#f2c14e;border-color:#5c4a1f;background:rgba(242,193,78,.09)}
+  .board-foot{
+    padding:15px 20px 18px;border-top:1px solid var(--panel-line);
+    font-size:.9rem;color:var(--panel-dim);
+  }
+  .board-foot b{color:var(--panel-ink)}
+
+  /* ticker */
+  .ticker{
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    background:var(--surface);overflow:hidden;
+  }
+  .ticker-track{
+    display:flex;gap:0;width:max-content;
+    animation:tick 34s linear infinite;
+  }
+  .ticker span{
+    font-family:"IBM Plex Mono",monospace;font-size:.86rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;
+    padding:13px 26px;white-space:nowrap;color:var(--ink-2);
+    display:inline-flex;align-items:center;gap:26px;
+  }
+  .ticker span::after{content:"◆";font-size:.55rem;color:var(--accent)}
+  @keyframes tick{to{transform:translateX(-50%)}}
+
+  /* ---------- sections ---------- */
+  section{padding:78px 0}
+  .sec-head{max-width:44em;margin-bottom:42px}
+  .sec-tag{
+    font-family:"IBM Plex Mono",monospace;font-size:.8rem;font-weight:600;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
+  }
+  h2{margin:12px 0 0;font-size:clamp(1.9rem,4vw,2.7rem);line-height:1.08;font-weight:900;letter-spacing:-.02em}
+  .sec-sub{margin:14px 0 0;color:var(--ink-2);font-size:1.08rem}
+
+  /* services */
+  .services{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .svc{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px 24px 24px;display:flex;flex-direction:column;gap:0;
+  }
+  .svc-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:18px}
+  .svc-icon{
+    width:48px;height:48px;border-radius:14px;display:grid;place-items:center;
+    background:var(--surface-2);color:var(--accent);border:1px solid var(--line);
+  }
+  .svc-icon svg{width:24px;height:24px}
+  .svc-num{font-family:"IBM Plex Mono",monospace;font-size:.82rem;font-weight:600;color:var(--ink-3)}
+  .svc h3{margin:0;font-size:1.22rem;line-height:1.25;font-weight:800;letter-spacing:-.01em}
+  .svc p{margin:10px 0 0;color:var(--ink-2);font-size:.99rem}
+  .svc .tag{
+    margin-top:auto;padding-top:18px;
+    font-family:"IBM Plex Mono",monospace;font-size:.76rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);
+  }
+
+  /* process */
+  .process-sec{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:step}
+  .step{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;
+    position:relative;
+  }
+  .step::before{
+    counter-increment:step;content:"0" counter(step);
+    font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:.9rem;color:var(--accent);
+    display:block;margin-bottom:14px;
+  }
+  .step h3{margin:0;font-size:1.13rem;font-weight:800;line-height:1.3}
+  .step p{margin:9px 0 0;color:var(--ink-2);font-size:.97rem}
+  .readiness{
+    margin-top:16px;background:var(--panel);color:var(--panel-ink);
+    border:1px solid var(--panel-line);border-radius:var(--radius);
+    padding:28px;display:grid;grid-template-columns:.9fr 1.1fr;gap:30px;align-items:center;
+  }
+  .readiness h3{margin:0;font-size:1.45rem;font-weight:900;line-height:1.15;letter-spacing:-.01em}
+  .readiness p{margin:11px 0 0;color:var(--panel-dim)}
+  .check-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:11px 22px}
+  .check-list li{display:flex;gap:10px;align-items:flex-start;font-size:.98rem}
+  .check-list svg{width:19px;height:19px;flex:0 0 19px;color:#2bd99a;margin-top:2px}
+
+  /* enquiry */
+  .enquiry-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:52px;align-items:start}
+  .send-list{list-style:none;margin:26px 0 0;padding:0;counter-reset:send}
+  .send-list li{
+    display:flex;gap:15px;padding:15px 0;border-bottom:1px solid var(--line);align-items:flex-start;
+  }
+  .send-list li:first-child{border-top:1px solid var(--line)}
+  .send-list li::before{
+    counter-increment:send;content:counter(send);
+    flex:0 0 30px;width:30px;height:30px;border-radius:50%;
+    border:1.5px solid var(--line-strong);
+    display:grid;place-items:center;
+    font-family:"IBM Plex Mono",monospace;font-size:.85rem;font-weight:600;
+    margin-top:1px;
+  }
+  .send-list b{display:block;line-height:1.3}
+  .send-list span{color:var(--ink-2);font-size:.95rem}
+  .contact-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}
+  .contact-card{
+    display:flex;align-items:center;gap:13px;text-decoration:none;
+    background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:16px;
+    min-height:64px;
+  }
+  .contact-card:hover{border-color:var(--accent)}
+  .contact-card .c-icon{
+    width:42px;height:42px;flex:0 0 42px;border-radius:12px;display:grid;place-items:center;
+    background:var(--panel);color:#2bd99a;border:1px solid var(--panel-line);
+  }
+  .contact-card .c-icon svg{width:20px;height:20px}
+  .contact-card b{display:block;line-height:1.2;font-size:1rem}
+  .contact-card span{font-size:.86rem;color:var(--ink-3);word-break:break-all}
+
+  form.builder{
+    background:var(--surface);border:1px solid var(--line);border-radius:22px;
+    padding:28px;box-shadow:var(--shadow);
+  }
+  .builder h3{margin:0;font-size:1.35rem;font-weight:900;letter-spacing:-.01em}
+  .builder .b-sub{margin:8px 0 22px;color:var(--ink-2);font-size:.98rem}
+  .field{margin-bottom:16px}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  label{display:block;font-weight:700;font-size:.93rem;margin-bottom:7px}
+  label .opt{font-weight:500;color:var(--ink-3)}
+  input,select,textarea{
+    width:100%;min-height:48px;padding:12px 14px;
+    font-family:inherit;font-size:1rem;color:var(--ink);
+    background:var(--bg);border:1.5px solid var(--line);border-radius:12px;
+    appearance:none;
+  }
+  select{
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%2387a191' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 14px center;padding-right:40px;
+  }
+  textarea{min-height:86px;resize:vertical}
+  input:focus,select:focus,textarea:focus{outline:2.5px solid var(--accent);outline-offset:1px;border-color:transparent}
+  .preview{
+    margin-top:20px;background:var(--panel);color:var(--panel-ink);
+    border:1px solid var(--panel-line);border-radius:15px;padding:18px;
+  }
+  .preview .p-tag{
+    font-family:"IBM Plex Mono",monospace;font-size:.74rem;font-weight:600;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--panel-dim);display:block;margin-bottom:10px;
+  }
+  .preview pre{
+    margin:0;white-space:pre-wrap;word-break:break-word;
+    font-family:"IBM Plex Mono",monospace;font-size:.88rem;line-height:1.65;
+  }
+  .builder-actions{display:flex;flex-wrap:wrap;gap:11px;margin-top:18px}
+  .builder-actions .btn{flex:1 1 auto}
+  .form-status{margin:13px 0 0;font-size:.93rem;font-weight:600;color:var(--accent);min-height:1.4em}
+
+  /* faq */
+  .faq-sec{padding-top:0}
+  .faq{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .faq article{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .faq h3{margin:0;font-size:1.1rem;font-weight:800;line-height:1.35}
+  .faq p{margin:10px 0 0;color:var(--ink-2);font-size:.98rem}
+
+  /* final cta + footer */
+  .final{
+    background:var(--panel);color:var(--panel-ink);
+    border-radius:26px;padding:52px 44px;text-align:center;
+    border:1px solid var(--panel-line);
+  }
+  .final h2{color:var(--panel-ink)}
+  .final p{margin:16px auto 0;color:var(--panel-dim);max-width:36em;font-size:1.08rem}
+  .final .hero-ctas{justify-content:center}
+  .final .btn-ghost{color:var(--panel-ink);border-color:#3d6a50}
+  .final .btn-ghost:hover{background:var(--panel-2)}
+  footer{border-top:1px solid var(--line);padding:36px 0 44px;margin-top:78px}
+  .foot-in{display:flex;flex-wrap:wrap;gap:18px 34px;align-items:flex-start;justify-content:space-between}
+  .foot-brand b{font-size:1.05rem}
+  .foot-brand p{margin:5px 0 0;color:var(--ink-3);font-size:.92rem;max-width:30em}
+  .foot-links{display:flex;flex-wrap:wrap;gap:4px}
+  .foot-links a{
+    text-decoration:none;font-weight:700;font-size:.95rem;color:var(--ink-2);
+    padding:10px 12px;min-height:40px;display:inline-flex;align-items:center;border-radius:9px;
+  }
+  .foot-links a:hover{color:var(--ink);background:var(--surface-2)}
+  .disclaimer{
+    margin:26px 0 0;padding:16px 18px;border-radius:13px;
+    background:var(--amber-bg);color:var(--ink-2);font-size:.9rem;
+    border:1px solid color-mix(in srgb,var(--amber) 35%,transparent);
+  }
+  .disclaimer b{color:var(--ink)}
+  .copy{margin:20px 0 0;color:var(--ink-3);font-size:.88rem}
+
+  @media (max-width:960px){
+    .hero-in{grid-template-columns:1fr;gap:40px;padding-top:52px;padding-bottom:52px}
+    .services{grid-template-columns:1fr 1fr}
+    .steps{grid-template-columns:1fr 1fr}
+    .enquiry-grid{grid-template-columns:1fr;gap:42px}
+    .faq{grid-template-columns:1fr}
+    .readiness{grid-template-columns:1fr}
+    .nav-links a:not(.btn){display:none}
+  }
+  @media (max-width:600px){
+    body{font-size:16px}
+    section{padding:56px 0}
+    .services,.steps,.field-row,.contact-cards,.check-list{grid-template-columns:1fr}
+    .hero-ctas .btn{flex:1 1 100%}
+    .final{padding:40px 24px}
+    .final .hero-ctas .btn{flex:1 1 100%}
+    form.builder{padding:22px 18px}
+    .board-rows{padding:6px 16px 2px}
+    .chip{display:none}
+    h1 .hl{white-space:normal}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Ezekiel Listings — home">
+      <span class="brand-mark" aria-hidden="true">E</span>
+      <span>Ezekiel Listings<small>Alexander Ezekiel</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Page sections">
+      <a href="#services">Services</a>
+      <a href="#process">How it works</a>
+      <a href="#enquire">Enquire</a>
+      <a class="btn btn-primary btn-nav" href="https://t.me/EzekielListings" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.4 19 19.1c-.2 1-.8 1.2-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-1 .5l.3-4.7L18.4 6.7c.4-.3-.1-.5-.6-.2L7.2 13.2 2.6 11.8c-1-.3-1-1 .2-1.5l18-6.9c.8-.3 1.6.2 1.1 1Z"/></svg>
+        Telegram
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-in">
+      <div>
+        <span class="handle-chip"><span class="dot" aria-hidden="true"></span>@EzekielListings · Token listing &amp; community</span>
+        <h1>Get listing-ready.<br />Keep your <span class="hl">community alive.</span></h1>
+        <p class="lede">I&rsquo;m <strong>Alexander Ezekiel</strong>, a token listing consultant and community moderator. I help crypto projects prepare credible <strong>CoinGecko</strong> and <strong>CoinMarketCap</strong> listing applications, pursue exchange listings, and run active, well-moderated communities on Telegram and Discord.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="https://t.me/EzekielListings" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.4 19 19.1c-.2 1-.8 1.2-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-1 .5l.3-4.7L18.4 6.7c.4-.3-.1-.5-.6-.2L7.2 13.2 2.6 11.8c-1-.3-1-1 .2-1.5l18-6.9c.8-.3 1.6.2 1.1 1Z"/></svg>
+            Message me on Telegram
+          </a>
+          <a class="btn btn-ghost" href="#enquire">Build your enquiry</a>
+        </div>
+        <p class="hero-note">Prefer email or X? <a href="mailto:zekielalexander@gmail.com">zekielalexander@gmail.com</a> · <a href="https://x.com/EzekielListings" target="_blank" rel="noopener">x.com/EzekielListings</a></p>
+      </div>
+
+      <div class="board" aria-label="Services at a glance">
+        <div class="board-head">
+          <span>Listing support</span>
+          <span class="live"><span class="dot" aria-hidden="true"></span>Enquiries open</span>
+        </div>
+        <ul class="board-rows">
+          <li>
+            <span class="b-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span>
+            <span class="b-main"><b>CoinGecko listing support</b><span>Application preparation &amp; review</span></span>
+            <span class="chip">TRACKING</span>
+          </li>
+          <li>
+            <span class="b-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-6 4 3 6-8"/><path d="M14 6h4v4"/></svg></span>
+            <span class="b-main"><b>CoinMarketCap listing support</b><span>Project information, organised properly</span></span>
+            <span class="chip">TRACKING</span>
+          </li>
+          <li>
+            <span class="b-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg></span>
+            <span class="b-main"><b>Exchange listing support</b><span>Readiness, applications &amp; outreach</span></span>
+            <span class="chip amber">OUTREACH</span>
+          </li>
+          <li>
+            <span class="b-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/></svg></span>
+            <span class="b-main"><b>Community moderation</b><span>Telegram &amp; Discord, day to day</span></span>
+            <span class="chip">DAILY</span>
+          </li>
+        </ul>
+        <p class="board-foot">Experience: <b>projects previously listed on CoinGecko and CoinMarketCap.</b> Independent consultant — not affiliated with either platform.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track" id="tickerTrack">
+      <span>CoinGecko listings</span><span>CoinMarketCap listings</span><span>Exchange outreach</span><span>Application review</span><span>Telegram moderation</span><span>Discord moderation</span><span>Community announcements</span><span>Listing readiness</span>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">Services</span>
+        <h2>Two things decide whether a launch holds up</h2>
+        <p class="sec-sub">A listing application that reviewers can actually assess — and a community that new holders trust. I work on both.</p>
+      </div>
+      <div class="services">
+        <article class="svc">
+          <div class="svc-top">
+            <span class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span>
+            <span class="svc-num">01</span>
+          </div>
+          <h3>CoinGecko listing support</h3>
+          <p>Preparing and submitting the information CoinGecko requires for your project to be listed and tracked — complete, accurate, and presented the way reviewers expect.</p>
+          <span class="tag">Listing · Tracking</span>
+        </article>
+
+        <article class="svc">
+          <div class="svc-top">
+            <span class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-6 4 3 6-8"/><path d="M14 6h4v4"/></svg></span>
+            <span class="svc-num">02</span>
+          </div>
+          <h3>CoinMarketCap listing support</h3>
+          <p>The same end-to-end support for CoinMarketCap: project details, links, supply and contract information organised and checked before anything is submitted.</p>
+          <span class="tag">Listing · Tracking</span>
+        </article>
+
+        <article class="svc">
+          <div class="svc-top">
+            <span class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg></span>
+            <span class="svc-num">03</span>
+          </div>
+          <h3>Exchange listing support &amp; outreach</h3>
+          <p>Support approaching exchanges and following up applications where appropriate — with something new to report, not just a reminder. Final decisions always rest with the exchange.</p>
+          <span class="tag">Exchanges · Follow-up</span>
+        </article>
+
+        <article class="svc">
+          <div class="svc-top">
+            <span class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg></span>
+            <span class="svc-num">04</span>
+          </div>
+          <h3>Application preparation &amp; review</h3>
+          <p>An honest readiness review of where your project stands against what platforms and exchanges typically assess — and what to fix first, before you apply.</p>
+          <span class="tag">Readiness · Documents</span>
+        </article>
+
+        <article class="svc">
+          <div class="svc-top">
+            <span class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/><path d="m9 11.5 2 2 4-4"/></svg></span>
+            <span class="svc-num">05</span>
+          </div>
+          <h3>Community moderation</h3>
+          <p>Daily moderation on Telegram and Discord: welcoming members, answering questions, removing spam and scams, and keeping discussion active and trustworthy.</p>
+          <span class="tag">Telegram · Discord</span>
+        </article>
+
+        <article class="svc">
+          <div class="svc-top">
+            <span class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-7v16L3 13v-2Z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span>
+            <span class="svc-num">06</span>
+          </div>
+          <h3>Community management &amp; announcements</h3>
+          <p>Coverage around the moments that matter — listings, AMAs and project announcements — so your community hears news clearly and stays engaged afterwards.</p>
+          <span class="tag">Launches · Milestones</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="process-sec" id="process">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">How it works</span>
+        <h2>From first message to follow-up</h2>
+        <p class="sec-sub">Most applications don&rsquo;t stall on the token. They stall on presentation — incomplete information, weak community signals, no clear story. The process fixes those first.</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <h3>Share your project</h3>
+          <p>Send your project name, chain, stage, target listings and community links. The enquiry builder below lays it out for you.</p>
+        </article>
+        <article class="step">
+          <h3>Readiness review</h3>
+          <p>An honest check of your documents, metrics and community against what reviewers typically look for — and what to fix first.</p>
+        </article>
+        <article class="step">
+          <h3>Prepare &amp; apply</h3>
+          <p>Your project information organised into a complete, credible application for CoinGecko, CoinMarketCap or your target exchanges.</p>
+        </article>
+        <article class="step">
+          <h3>Follow up &amp; moderate</h3>
+          <p>Application follow-up with real progress to report, plus community coverage so holders stay informed while you wait.</p>
+        </article>
+      </div>
+
+      <div class="readiness">
+        <div>
+          <h3>What reviewers look for before they say yes</h3>
+          <p>A quick self-check. If several of these are missing, that&rsquo;s where we start — applying anyway rarely speeds anything up.</p>
+        </div>
+        <ul class="check-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Verified contract &amp; clear tokenomics</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Liquidity locked, or explained</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Real, active community — not just member counts</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Working product or roadmap proof</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Audit or security review, where applicable</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>A team that answers questions in public</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ENQUIRY -->
+  <section id="enquire">
+    <div class="wrap enquiry-grid">
+      <div>
+        <span class="sec-tag">Start an enquiry</span>
+        <h2>Tell me about your project</h2>
+        <p class="sec-sub">Send these seven things and I can give you a useful, honest answer on whether I can help and what the next step is. Fill in the builder and it writes the message for you.</p>
+        <ol class="send-list">
+          <li><span><b>Project name &amp; website</b><span>Where reviewers and holders can see what you&rsquo;re building.</span></span></li>
+          <li><span><b>Token, ticker &amp; chain</b><span>And whether you&rsquo;ve launched or are still pre-launch.</span></span></li>
+          <li><span><b>Your stage</b><span>Pre-launch, live and trading, or already listed somewhere.</span></span></li>
+          <li><span><b>Target listings</b><span>CoinGecko, CoinMarketCap, specific exchanges — and anywhere you&rsquo;ve already applied.</span></span></li>
+          <li><span><b>Community size &amp; links</b><span>Telegram, Discord and X, with current member counts.</span></span></li>
+          <li><span><b>The help you need</b><span>Listing support, moderation, or both.</span></span></li>
+          <li><span><b>Your timeline</b><span>When you&rsquo;re aiming to list or launch.</span></span></li>
+        </ol>
+        <div class="contact-cards">
+          <a class="contact-card" href="https://t.me/EzekielListings" target="_blank" rel="noopener">
+            <span class="c-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.4 19 19.1c-.2 1-.8 1.2-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-1 .5l.3-4.7L18.4 6.7c.4-.3-.1-.5-.6-.2L7.2 13.2 2.6 11.8c-1-.3-1-1 .2-1.5l18-6.9c.8-.3 1.6.2 1.1 1Z"/></svg></span>
+            <span><b>Telegram</b><span>@EzekielListings</span></span>
+          </a>
+          <a class="contact-card" href="https://x.com/EzekielListings" target="_blank" rel="noopener">
+            <span class="c-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.3 22h-6.3l-4.9-6.4L6.5 22H3.3l7.3-8.3L1 2h6.5l4.4 5.9L18.9 2Zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20Z"/></svg></span>
+            <span><b>X (Twitter)</b><span>@EzekielListings</span></span>
+          </a>
+          <a class="contact-card" href="mailto:zekielalexander@gmail.com" style="grid-column:1/-1">
+            <span class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span>
+            <span><b>Email</b><span>zekielalexander@gmail.com</span></span>
+          </a>
+        </div>
+      </div>
+
+      <form class="builder" id="enquiryForm" autocomplete="off">
+        <h3>Enquiry builder</h3>
+        <p class="b-sub">Fill in what you can — the message updates as you type. Then copy it into Telegram or send it by email.</p>
+
+        <div class="field">
+          <label for="fProject">Project name &amp; website</label>
+          <input id="fProject" type="text" placeholder="e.g. NovaChain — novachain.io" />
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="fToken">Token / ticker / chain</label>
+            <input id="fToken" type="text" placeholder="e.g. $NOVA on BNB Chain" />
+          </div>
+          <div class="field">
+            <label for="fStage">Stage</label>
+            <select id="fStage">
+              <option value="">Select stage…</option>
+              <option>Pre-launch</option>
+              <option>Launched / trading</option>
+              <option>Already listed somewhere</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="fTargets">Target listings <span class="opt">(and anywhere you&rsquo;ve applied)</span></label>
+          <input id="fTargets" type="text" placeholder="e.g. CoinGecko, CoinMarketCap, then exchanges" />
+        </div>
+        <div class="field">
+          <label for="fCommunity">Community size &amp; links</label>
+          <input id="fCommunity" type="text" placeholder="e.g. Telegram 8k, Discord 3k, X 12k — links…" />
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="fHelp">Help needed</label>
+            <select id="fHelp">
+              <option value="">Select…</option>
+              <option>Listing support</option>
+              <option>Community moderation</option>
+              <option>Listing support + moderation</option>
+              <option>Not sure yet — advice first</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fTimeline">Timeline</label>
+            <input id="fTimeline" type="text" placeholder="e.g. Listing within 4–6 weeks" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="fNotes">Anything else <span class="opt">(optional)</span></label>
+          <textarea id="fNotes" placeholder="Applications already submitted, audits, partnerships, questions…"></textarea>
+        </div>
+
+        <div class="preview" aria-live="polite">
+          <span class="p-tag">Your message</span>
+          <pre id="previewText"></pre>
+        </div>
+
+        <div class="builder-actions">
+          <button type="button" class="btn btn-primary" id="copyBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copy message
+          </button>
+          <a class="btn btn-ghost" id="telegramBtn" href="https://t.me/EzekielListings" target="_blank" rel="noopener">Open Telegram</a>
+          <a class="btn btn-ghost" id="emailBtn" href="mailto:zekielalexander@gmail.com">Send by email</a>
+        </div>
+        <p class="form-status" id="formStatus" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq-sec" aria-label="Frequently asked questions">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">Straight answers</span>
+        <h2>Before you ask</h2>
+      </div>
+      <div class="faq">
+        <article>
+          <h3>Can you guarantee a listing?</h3>
+          <p>No — and be careful with anyone who says they can. Final listing decisions rest with the platform or exchange. What I do is make sure your application is complete, credible and followed up properly.</p>
+        </article>
+        <article>
+          <h3>Do you work for CoinGecko or CoinMarketCap?</h3>
+          <p>No. I&rsquo;m an independent consultant. I&rsquo;ve previously helped projects get listed on both platforms, and that experience is what I bring to your application.</p>
+        </article>
+        <article>
+          <h3>What stage should my project be at?</h3>
+          <p>Pre-launch or already trading — either works. If you&rsquo;re early, we focus on readiness and community. If you&rsquo;re live, we focus on applications, outreach and moderation.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <div class="wrap">
+    <div class="final">
+      <h2>Preparing a listing, or cleaning up your community?</h2>
+      <p>My DMs are open. Send your project name, chain, stage and community links — and I&rsquo;ll tell you honestly whether I can help and what the next step is.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="https://t.me/EzekielListings" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.4 19 19.1c-.2 1-.8 1.2-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-1 .5l.3-4.7L18.4 6.7c.4-.3-.1-.5-.6-.2L7.2 13.2 2.6 11.8c-1-.3-1-1 .2-1.5l18-6.9c.8-.3 1.6.2 1.1 1Z"/></svg>
+          @EzekielListings on Telegram
+        </a>
+        <a class="btn btn-ghost" href="mailto:zekielalexander@gmail.com">Email me instead</a>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-in">
+      <div class="foot-brand">
+        <b>Ezekiel Listings</b>
+        <p>Alexander Ezekiel — token listing consultant &amp; community moderator. CoinGecko &amp; CoinMarketCap listing support, exchange listing support and outreach, Telegram &amp; Discord moderation.</p>
+      </div>
+      <nav class="foot-links" aria-label="Contact links">
+        <a href="https://t.me/EzekielListings" target="_blank" rel="noopener">Telegram</a>
+        <a href="https://x.com/EzekielListings" target="_blank" rel="noopener">X</a>
+        <a href="mailto:zekielalexander@gmail.com">Email</a>
+        <a href="#services">Services</a>
+        <a href="#enquire">Enquire</a>
+      </nav>
+    </div>
+    <p class="disclaimer"><b>Please note:</b> Ezekiel Listings is an independent consultancy and is not affiliated with CoinGecko, CoinMarketCap or any exchange. Listing decisions are made solely by the platform or exchange concerned, and no listing, price movement or return is guaranteed.</p>
+    <p class="copy">© <span id="year"></span> Alexander Ezekiel · @EzekielListings</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  // Duplicate ticker content once so the loop is seamless.
+  var track = document.getElementById("tickerTrack");
+  if (track) track.innerHTML += track.innerHTML;
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  var fields = {
+    project:   document.getElementById("fProject"),
+    token:     document.getElementById("fToken"),
+    stage:     document.getElementById("fStage"),
+    targets:   document.getElementById("fTargets"),
+    community: document.getElementById("fCommunity"),
+    help:      document.getElementById("fHelp"),
+    timeline:  document.getElementById("fTimeline"),
+    notes:     document.getElementById("fNotes")
+  };
+  var preview = document.getElementById("previewText");
+  var status  = document.getElementById("formStatus");
+  var emailBtn = document.getElementById("emailBtn");
+
+  function val(el){ return (el.value || "").trim(); }
+
+  function buildMessage(){
+    var lines = ["Hi Alexander, I'd like to enquire about listing / community support for my project.", ""];
+    var rows = [
+      ["Project & website", val(fields.project)],
+      ["Token / ticker / chain", val(fields.token)],
+      ["Stage", val(fields.stage)],
+      ["Target listings", val(fields.targets)],
+      ["Community size & links", val(fields.community)],
+      ["Help needed", val(fields.help)],
+      ["Timeline", val(fields.timeline)],
+      ["Anything else", val(fields.notes)]
+    ];
+    var filled = 0;
+    rows.forEach(function(r){
+      if (r[1]) { lines.push(r[0] + ": " + r[1]); filled++; }
+    });
+    if (!filled) {
+      lines.push("(Fill in the fields above and your details will appear here.)");
+    } else {
+      lines.push("", "Please let me know if you can help and what the next step is. Thanks!");
+    }
+    return { text: lines.join("\n"), filled: filled };
+  }
+
+  function refresh(){
+    var m = buildMessage();
+    preview.textContent = m.text;
+    var subject = "Listing enquiry" + (val(fields.project) ? " — " + val(fields.project) : "");
+    emailBtn.href = "mailto:zekielalexander@gmail.com?subject=" +
+      encodeURIComponent(subject) + "&body=" + encodeURIComponent(m.text);
+  }
+
+  Object.keys(fields).forEach(function(k){
+    fields[k].addEventListener("input", refresh);
+    fields[k].addEventListener("change", refresh);
+  });
+  refresh();
+
+  document.getElementById("copyBtn").addEventListener("click", function(){
+    var m = buildMessage();
+    if (!m.filled) {
+      status.textContent = "Add at least your project name first — then copy.";
+      fields.project.focus();
+      return;
+    }
+    function done(){
+      status.textContent = "Copied. Paste it into Telegram (@EzekielListings) or an email.";
+    }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = m.text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); done(); }
+      catch (e) { status.textContent = "Copy didn't work here — select the message text above and copy it manually."; }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(m.text).then(done, fallback);
+    } else {
+      fallback();
+    }
+  });
+
+  document.getElementById("telegramBtn").addEventListener("click", function(){
+    var m = buildMessage();
+    if (m.filled && navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(m.text).then(function(){
+        status.textContent = "Message copied — paste it into the Telegram chat that just opened.";
+      }, function(){});
+    }
+  });
+})();
+</script>
+</body>
+</html>
