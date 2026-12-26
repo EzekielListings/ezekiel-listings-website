@@ -22,3 +22,12 @@ Send your project name and website, token/ticker/chain, stage, target listings, 
 - Telegram: https://t.me/EzekielListings
 - X: https://x.com/EzekielListings
 - Email: zekielalexander@gmail.com
+
+- Telegram channel: https://t.me/EzekielListingsHQ
+- Medium: https://medium.com/@EzekielListings
+- Discord server: https://discord.gg/rKdcQupgj
+- Quora: https://www.quora.com/profile/Alexander-Ezekiel-6
+
+
+
+
